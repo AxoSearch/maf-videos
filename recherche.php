@@ -17,6 +17,46 @@ function mafv_recherche_assets() {
 	}
 }
 
+/*
+ * Résultats : seulement les articles, 9 par page (3 rangées de 3) — demande d'Axel du 21/12/2026.
+ * Ni pages (contact, blog…), ni catégories, ni auteurs. Relevanssi lit ces variables de requête ;
+ * le filtre des résultats sert de garde-fou (termes de taxonomie ou utilisateurs indexés).
+ */
+add_action( 'pre_get_posts', 'mafv_recherche_articles_seuls' );
+function mafv_recherche_articles_seuls( $q ) {
+	if ( is_admin() || ! $q->is_main_query() || ! $q->is_search() ) {
+		return;
+	}
+	$q->set( 'post_type', 'post' );
+	$q->set( 'posts_per_page', 9 );
+}
+
+add_filter( 'relevanssi_modify_wp_query', 'mafv_recherche_relevanssi_query' );
+function mafv_recherche_relevanssi_query( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
+		$q->set( 'post_type', 'post' );
+		$q->set( 'posts_per_page', 9 );
+	}
+	return $q;
+}
+
+add_filter( 'relevanssi_hits_filter', 'mafv_recherche_hits_articles' );
+function mafv_recherche_hits_articles( $hits ) {
+	if ( is_admin() || ! is_search() || empty( $hits[0] ) || ! is_array( $hits[0] ) ) {
+		return $hits;
+	}
+	$hits[0] = array_values(
+		array_filter(
+			$hits[0],
+			function ( $h ) {
+				$p = is_object( $h ) ? $h : get_post( $h );
+				return ( $p instanceof WP_Post ) && 'post' === $p->post_type;
+			}
+		)
+	);
+	return $hits;
+}
+
 /* Images des cartes : taille moyenne au lieu de l'image pleine résolution. */
 add_filter( 'post_thumbnail_size', 'mafv_recherche_taille_image' );
 function mafv_recherche_taille_image( $size ) {
