@@ -1,0 +1,25 @@
+/* Vidéos MAF : articles similaires en fin d'article (Related Posts for WordPress) */
+.entry-content .rp4wp-related-posts{clear:both;margin:48px 0 0;padding:0}
+.entry-content .rp4wp-related-posts > h3{margin:0 0 20px;font-family:Poppins,sans-serif;color:#14213D}
+.entry-content .rp4wp-related-posts > ul{float:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;width:auto;margin:0;padding:0;list-style:none}
+.entry-content .rp4wp-related-posts > ul > li{position:relative;clear:none;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;background:#fff;border:1px solid #E6EBF5;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(20,33,61,.08);transition:transform .2s ease,box-shadow .2s ease}
+.entry-content .rp4wp-related-posts > ul > li:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,33,61,.14)}
+
+.entry-content .rp4wp-related-post-image{float:none;width:100%;margin:0;padding:0}
+.entry-content .rp4wp-related-post-image a{display:block}
+.entry-content .rp4wp-related-post-image img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0;border-radius:0}
+
+.entry-content .rp4wp-related-post-content{flex:1;padding:16px 18px 20px}
+.entry-content .rp4wp-related-post-content > a{display:block;font-family:Poppins,sans-serif;font-size:17px;line-height:1.35;font-weight:600;color:#14213D;text-decoration:none;transition:color .2s ease}
+/* Toute la carte est cliquable */
+.entry-content .rp4wp-related-post-content > a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:18px}
+.entry-content .rp4wp-related-posts li:hover .rp4wp-related-post-content > a{color:#3361E1}
+.entry-content .rp4wp-related-post-content > a:focus-visible{outline:0}
+.entry-content .rp4wp-related-post-content > a:focus-visible::after{outline:3px solid #3361E1;outline-offset:-3px}
+.entry-content .rp4wp-related-post-content p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#4A5672;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Mobile et petite tablette : une carte par ligne */
+@media (max-width:767px){
+	.entry-content .rp4wp-related-posts{margin-top:36px}
+	.entry-content .rp4wp-related-posts > ul{grid-template-columns:minmax(0,1fr);gap:18px}
+}
