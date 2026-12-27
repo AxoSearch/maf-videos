@@ -21,3 +21,17 @@ function mafv_similaires_assets() {
 		wp_enqueue_style( 'maf-similaires', MAFV_URL . 'assets/maf-similaires.css', array(), MAFV_VERSION );
 	}
 }
+
+/* Largeur réelle des cartes indiquée au navigateur : il ne charge plus l'image d'origine, trop lourde. */
+add_action( 'rp4wp_before_image', 'mafv_similaires_sizes_on' );
+function mafv_similaires_sizes_on() {
+	add_filter( 'wp_get_attachment_image_attributes', 'mafv_similaires_sizes' );
+}
+add_action( 'rp4wp_after_image', 'mafv_similaires_sizes_off' );
+function mafv_similaires_sizes_off() {
+	remove_filter( 'wp_get_attachment_image_attributes', 'mafv_similaires_sizes' );
+}
+function mafv_similaires_sizes( $attr ) {
+	$attr['sizes'] = '(max-width: 767px) 100vw, 380px';
+	return $attr;
+}
