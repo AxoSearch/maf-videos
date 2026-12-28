@@ -78,7 +78,7 @@ function mafv_t12_bandeau() {
 		return;
 	}
 	echo '<aside class="mt12-band" aria-label="Nouveau sur le site">' // phpcs:ignore WordPress.Security.EscapeOutput
-		. mafv_t12_lien( 'bandeau', mafv_t12_tetes( array( 'BCEI', 'RCEA', 'BPDA' ) ) . '<span class="mt12-band-t">Nouveau&nbsp;: le test des 12 colocs. <strong>Et vous, quel coloc <span class="mt12-nb">êtes-vous</span>&nbsp;?</strong></span><span class="mt12-btn">Faire le test</span>', 'mt12-band-l' )
+		. mafv_t12_lien( 'bandeau', mafv_t12_tetes( array( 'BCEI', 'RCEA', 'BPDA' ) ) . '<span class="mt12-band-t">Nouveau&nbsp;: <span class="mt12-lg">le test des 12 colocs. </span><strong><span class="mt12-lg">Et vous, </span>quelle est votre personnalité du <span class="mt12-nb">quotidien</span>&nbsp;?</strong></span><span class="mt12-btn">Faire le test</span>', 'mt12-band-l' )
 		. '<button type="button" class="mt12-x" aria-label="Fermer ce bandeau">×</button></aside>';
 }
 
@@ -93,10 +93,10 @@ function mafv_t12_sc_carte( $a ) {
 	}
 	$a = shortcode_atts( array( 'style' => 'grande', 'de' => 'home' ), $a );
 	if ( 'ligne' === $a['style'] ) {
-		return mafv_t12_ligne( $a['de'], 'Et vous, quel coloc <span class="mt12-nb">êtes-vous</span>&nbsp;?', 'Le test des 12 colocs&nbsp;: 20 questions sur vos petites habitudes, 4 minutes, gratuit.', array( 'RCDI', 'BPEI', 'RPDA' ) );
+		return mafv_t12_ligne( $a['de'], 'Et vous, quelle est votre personnalité du <span class="mt12-nb">quotidien</span>&nbsp;?', 'Le test des 12 colocs&nbsp;: 20 questions sur vos petites habitudes, 4 minutes, gratuit.', array( 'RCDI', 'BPEI', 'RPDA' ) );
 	}
 	$img = MAFV_URL . 'test/img/groupe';
-	return '<section class="mt12-carte"><div class="mt12-carte-t"><p class="mt12-k">Nouveau&nbsp;: le test des 12 colocs</p><h2>Quel coloc <span class="mt12-nb">êtes-vous</span> vraiment&nbsp;?</h2><p>20 questions sur vos petites habitudes, un profil parmi 12. Et un message tout prêt pour comparer avec la personne qui partage votre toit.</p>'
+	return '<section class="mt12-carte"><div class="mt12-carte-t"><p class="mt12-k">Nouveau&nbsp;: le test des 12 colocs</p><h2>Quelle est votre personnalité du <span class="mt12-nb">quotidien</span>&nbsp;?</h2><p>20 questions sur vos petites habitudes, un profil parmi 12. Et un message tout prêt pour comparer avec la personne qui partage votre toit.</p>'
 		. mafv_t12_lien( $a['de'], 'Commencer le test' ) . '<ul><li>4 minutes</li><li>Gratuit</li><li>Sans inscription</li></ul></div>'
 		. '<div class="mt12-carte-i"><img src="' . esc_url( $img . '-m.webp' ) . '" srcset="' . esc_attr( $img . '-m.webp 900w, ' . $img . '.webp 1580w' ) . '" sizes="(max-width:900px) 100vw, 640px" width="900" height="507" alt="Les 12 personnages du test des 12 colocs" loading="lazy" decoding="async"></div></section>';
 }
@@ -151,12 +151,12 @@ function mafv_t12_sc_question( $a ) {
 /** Un texte par catégorie. Un nouvel article prend celui de sa catégorie, sans rien régler. « defaut » sert aux autres. */
 function mafv_t12_textes_fin() {
 	return array(
-		'defaut'                    => array( 'Et vous, quel coloc <span class="mt12-nb">êtes-vous</span> au quotidien&nbsp;?', 'Maniaque en chef, Tête en l\'air, Hôte cinq étoiles… Le test des 12 colocs vous le dit en 4 minutes.', array( 'RCEA', 'BPEI', 'RPDA' ) ),
+		'defaut'                    => array( 'Et vous, quelle est votre personnalité du <span class="mt12-nb">quotidien</span>&nbsp;?', 'Maniaque en chef, Tête en l\'air, Hôte cinq étoiles… Le test des 12 colocs vous le dit en 4 minutes.', array( 'RCEA', 'BPEI', 'RPDA' ) ),
 		'categorie-quotidien'       => array( 'Et chez vous, qui est la Flemme olympique&nbsp;?', 'Le test des 12 colocs révèle votre profil au quotidien en 20 questions. À faire chacun de son côté, puis à comparer.', array( 'BCEI', 'RCEA', 'RPEA' ) ),
 		'categorie-installation'    => array( 'Bientôt sous le même toit&nbsp;?', 'Faites le test des 12 colocs chacun de votre côté. Vous saurez qui va étiqueter les cartons et qui va perdre les clés.', array( 'RPEA', 'BPEI', 'BPEA' ) ),
 		'categorie-espace-mobilier' => array( 'Votre salon parle déjà de vous', 'Accro au cocooning ou Pro du «&nbsp;ça peut servir&nbsp;»&nbsp;? Le test des 12 colocs trouve votre profil en 4 minutes.', array( 'RCDI', 'BCEA', 'RPEI' ) ),
 		'categorie-decoration'      => array( 'Plutôt Minimaliste zen ou Panier percé&nbsp;?', 'Vos petites habitudes en disent long. Le test des 12 colocs trouve votre profil en 20 questions.', array( 'RCEI', 'BCDI', 'RPDA' ) ),
-		'categorie-animaux'         => array( 'Votre animal sait déjà quel coloc vous êtes', 'Et vous, le savez-vous&nbsp;? Le test des 12 colocs vous donne votre profil en 4 minutes.', array( 'RCDI', 'RPEI', 'BCEI' ) ),
+		'categorie-animaux'         => array( 'Votre animal connaît déjà votre vraie personnalité', 'Et vous&nbsp;? Le test des 12 colocs vous donne votre profil du quotidien en 4 minutes.', array( 'RCDI', 'RPEI', 'BCEI' ) ),
 		'categorie-avis'            => array( 'Vous comparez toujours tout avant d\'acheter&nbsp;?', 'C\'est peut-être votre profil qui parle. Le test des 12 colocs vous le dit en 4 minutes.', array( 'RCEA', 'BCEA', 'BCDI' ) ),
 	);
 }
@@ -200,7 +200,7 @@ function mafv_t12_coin() {
 	$img = esc_url( MAFV_URL . 'test/img/t-BPEI.webp' );
 	echo '<aside class="mt12-coin" aria-label="Le test des 12 colocs" hidden>' // phpcs:ignore WordPress.Security.EscapeOutput
 		. '<button type="button" class="mt12-lang" aria-expanded="false" aria-label="Ouvrir : le test des 12 colocs"><img src="' . $img . '" alt="" width="200" height="200"></button>'
-		. '<div class="mt12-coin-c"><button type="button" class="mt12-x" aria-label="Fermer">×</button><p class="mt12-k">Une pause&nbsp;?</p><p class="mt12-coin-t">Quel coloc <span class="mt12-nb">êtes-vous</span> au quotidien&nbsp;?</p><p>20 questions sur vos petites habitudes, un profil parmi 12.</p>'
+		. '<div class="mt12-coin-c"><button type="button" class="mt12-x" aria-label="Fermer">×</button><p class="mt12-k">Une pause&nbsp;?</p><p class="mt12-coin-t">Quelle est votre personnalité du <span class="mt12-nb">quotidien</span>&nbsp;?</p><p>20 questions sur vos petites habitudes, un profil parmi 12.</p>'
 		. mafv_t12_lien( 'coin', 'Faire le test' ) . '</div></aside>';
 }
 

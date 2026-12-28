@@ -277,7 +277,7 @@ function mafv_t12_cle_valide( $k ) {
 	if ( preg_match( '/^r:([a-z]+):(-?[0-2])$/', $k, $m ) ) {
 		return in_array( $m[1], mafv_t12_donnees()['questions'], true );
 	}
-	return (bool) preg_match( '/^(arret:\d{1,2}|avis:[0-3]|partage:(whatsapp|messenger|instagram|snapchat|sms|facebook|copier|telephone)|de:(direct|ami|bandeau|home|raccourci|article|fin-article|coin|videos|recherche|introuvable)|vers:[a-z0-9-]{3,50}|video:[a-z0-9_-]{11}|vu:(coin)|bloc:[a-z]+)$/', $k );
+	return (bool) preg_match( '/^(arret:\d{1,2}|avis:[0-3]|partage:(whatsapp|messenger|instagram|snapchat|sms|facebook|copier|telephone|email|image)|de:(direct|ami|bandeau|home|raccourci|article|fin-article|coin|videos|recherche|introuvable)|vers:[a-z0-9-]{3,50}|video:[a-z0-9_-]{11}|vu:(coin)|bloc:[a-z]+)$/', $k );
 }
 
 add_action( 'rest_api_init', 'mafv_t12_rest' );
@@ -364,7 +364,7 @@ function mafv_t12_ecran() {
 	$t( 'Profils obtenus', 'profil:', function ( $c ) use ( $noms ) { return $noms[ strtoupper( $c ) ] ?? $c; } );
 	$t( 'D\'où viennent les gens', 'de:' );
 	$t( 'Partages', 'partage:' );
-	$t( 'Ce profil te ressemble ?', 'avis:', function ( $c ) { return array( 'Pas du tout', 'Un peu', 'Oui', 'C\'est inquiétant' )[ (int) $c ] ?? $c; } );
+	$t( 'Ce profil te ressemble ?', 'avis:', function ( $c ) { return array( 'Pas du tout', 'Un peu', 'Oui', 'Oui (ancienne réponse)' )[ (int) $c ] ?? $c; } );
 	$t( 'Question où l\'on s\'arrête', 'arret:' );
 	$t( 'Articles et chaîne ouverts', 'vers:' );
 	$t( 'Vidéos lancées', 'video:' );
