@@ -154,10 +154,10 @@ function mafv_t12_assets() {
 			'compte' => rest_url( 'maf/v1/test' ),
 		)
 	);
-	$mesure   = "MAF12.suivi=function(k){try{if(k[0]==='debut'){var s=sessionStorage.getItem('maf12-de');k=k.concat('de:'+(s||'direct'));}"
+	$mesure   = "MAF12.suivi=function(k){try{if(k[0]==='debut'){var s=sessionStorage.getItem('maf12-de');k=k.concat('de:'+(MAF12.ami?'ami':s||'direct'));}"
 		. "window.dataLayer=window.dataLayer||[];if(k[0]==='debut'||k[0]==='fin'||k[0].indexOf('partage:')===0){dataLayer.push({event:'test_'+k[0].split(':')[0],test_nom:'12-colocs',test_detail:k[1]||k[0].split(':')[1]||''});}"
 		. "var b=JSON.stringify({k:k});if(!(navigator.sendBeacon&&navigator.sendBeacon(MAF12.compte,b))){fetch(MAF12.compte,{method:'POST',body:b,keepalive:true}).catch(function(){});}}catch(e){}};";
-	wp_add_inline_script( 'maf-test', 'window.MAF12=' . $reglages . ';' . $mesure, 'before' );
+	wp_add_inline_script( 'maf-test', 'window.MAF12=' . $reglages . ';MAF12.ami=' . ( mafv_t12_profil() ? 1 : 0 ) . ';' . $mesure, 'before' );
 	// Inutiles ici : formulaire de contact, réécriture de liens.
 	foreach ( array( 'contact-form-7', 'link-juice-optimizer', 'wpil-frontend-script' ) as $h ) {
 		wp_dequeue_script( $h );
@@ -277,7 +277,7 @@ function mafv_t12_cle_valide( $k ) {
 	if ( preg_match( '/^r:([a-z]+):(-?[0-2])$/', $k, $m ) ) {
 		return in_array( $m[1], mafv_t12_donnees()['questions'], true );
 	}
-	return (bool) preg_match( '/^(arret:\d{1,2}|avis:[0-3]|partage:(whatsapp|messenger|instagram|snapchat|sms|facebook|copier|telephone)|de:(direct|bandeau|home|raccourci|article|fin-article|coin|videos|recherche|introuvable)|vers:[a-z0-9-]{3,50}|video:[a-z0-9_-]{11}|vu:(coin)|bloc:[a-z]+)$/', $k );
+	return (bool) preg_match( '/^(arret:\d{1,2}|avis:[0-3]|partage:(whatsapp|messenger|instagram|snapchat|sms|facebook|copier|telephone)|de:(direct|ami|bandeau|home|raccourci|article|fin-article|coin|videos|recherche|introuvable)|vers:[a-z0-9-]{3,50}|video:[a-z0-9_-]{11}|vu:(coin)|bloc:[a-z]+)$/', $k );
 }
 
 add_action( 'rest_api_init', 'mafv_t12_rest' );
