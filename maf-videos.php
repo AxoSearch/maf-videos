@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vidéos MAF
  * Description: Gère toutes les vidéos Mon Appart Facile (formats courts et vidéos détaillées) à un seul endroit, et les affiche sur la home et la page Vidéos.
- * Version: 1.5.5
+ * Version: 1.6.0
  * Author: Mon Appart Facile
  * Text Domain: maf-videos
  * Requires at least: 6.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAFV_VERSION', '1.5.5' );
+define( 'MAFV_VERSION', '1.6.0' );
 define( 'MAFV_URL', plugin_dir_url( __FILE__ ) );
 define( 'MAFV_FILE', __FILE__ );
 require_once __DIR__ . '/maj-github.php';
@@ -21,6 +21,8 @@ require_once __DIR__ . '/recherche.php';
 require_once __DIR__ . '/global.php';
 require_once __DIR__ . '/page-404.php';
 require_once __DIR__ . '/articles-similaires.php';
+require_once __DIR__ . '/test-colocs.php';
+require_once __DIR__ . '/test-emplacements.php';
 
 /* -------------------------------------------------------------------------
  * 1. Réglages simples (thèmes et emplacements)
@@ -111,6 +113,7 @@ function mafv_register() {
 		'maf_hero_yt'     => array( 'boolean', 'rest_sanitize_boolean' ),
 		'maf_home'        => array( 'boolean', 'rest_sanitize_boolean' ),
 		'maf_masquee'     => array( 'boolean', 'rest_sanitize_boolean' ),
+		'maf_test'        => array( 'string', 'mafv_san_test' ),
 	);
 	foreach ( $metas as $key => $def ) {
 		register_post_meta(
@@ -278,6 +281,16 @@ function mafv_metabox_html( $post ) {
 		<?php endforeach; ?>
 		<div class="d">Toutes les vidéos apparaissent sur la page Vidéos. Ces cases choisissent celles de la home. Si vous en cochez trop, les premières dans l'ordre s'affichent.</div>
 	</div>
+	<div class="mafv-f">
+		<label class="t" for="maf_test">Test des 12 colocs (facultatif)</label>
+		<select id="maf_test" name="maf_test">
+			<option value="">Aucun</option>
+			<?php foreach ( mafv_t12_emplacements_video() as $k => $l ) : ?>
+				<option value="<?php echo esc_attr( $k ); ?>" <?php selected( $k, get_post_meta( $post->ID, 'maf_test', true ) ); ?>><?php echo esc_html( $l ); ?></option>
+			<?php endforeach; ?>
+		</select>
+		<div class="d">La vidéo s'affiche alors partout où ce profil apparaît dans le test : résultat, cartes, portrait, page reçue par un ami.</div>
+	</div>
 	<div class="mafv-f" style="background:#FFF4F4;border:1px solid #F3C4C4;border-radius:8px;padding:10px 12px">
 		<label class="t">Visibilité sur le site</label>
 		<label style="display:block;margin:4px 0"><input type="checkbox" name="maf_masquee" value="1" <?php checked( (bool) get_post_meta( $post->ID, 'maf_masquee', true ) ); ?>> <strong>Masquer cette vidéo sur le site</strong></label>
@@ -309,6 +322,12 @@ function mafv_save( $post_id, $post ) {
 	$t = sanitize_key( wp_unslash( $_POST['maf_theme'] ?? '' ) );
 	update_post_meta( $post_id, 'maf_theme', array_key_exists( $t, mafv_themes() ) ? $t : '' );
 	update_post_meta( $post_id, 'maf_article', absint( $_POST['maf_article'] ?? 0 ) );
+	$k = mafv_san_test( sanitize_text_field( wp_unslash( $_POST['maf_test'] ?? '' ) ) );
+	if ( $k ) {
+		update_post_meta( $post_id, 'maf_test', $k );
+	} else {
+		delete_post_meta( $post_id, 'maf_test' );
+	}
 	$o = trim( (string) wp_unslash( $_POST['maf_ordre'] ?? '' ) );
 	if ( '' === $o ) {
 		delete_post_meta( $post_id, 'maf_ordre' );

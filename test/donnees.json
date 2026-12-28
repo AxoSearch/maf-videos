@@ -1,0 +1,94 @@
+{
+ "profils": {
+  "maniaque-en-chef": {
+   "code": "RCEA",
+   "nom": "Maniaque en chef",
+   "je": "Je range, je vérifie, puis je revérifie."
+  },
+  "minimaliste-zen": {
+   "code": "RCEI",
+   "nom": "Minimaliste zen",
+   "je": "Peu d'objets, peu de drames, une tasse."
+  },
+  "accro-au-cocooning": {
+   "code": "RCDI",
+   "nom": "Accro au cocooning",
+   "je": "Mon plan de samedi soir porte un plaid."
+  },
+  "parent-de-la-bande": {
+   "code": "RPEA",
+   "nom": "Parent de la bande",
+   "je": "J'ai des pansements, un plan et des restes pour tout le monde."
+  },
+  "coeur-sur-la-main": {
+   "code": "RPEI",
+   "nom": "Cœur sur la main",
+   "je": "Ma porte est ouverte et il y a toujours une assiette de plus."
+  },
+  "hote-cinq-etoiles": {
+   "code": "RPDA",
+   "nom": "Hôte cinq étoiles",
+   "je": "Chez moi, même l'apéro a un plan de table."
+  },
+  "pro-du-ca-peut-servir": {
+   "code": "BCEA",
+   "nom": "Pro du « ça peut servir »",
+   "je": "Je garde tout. Et un jour, ça a servi."
+  },
+  "flemme-olympique": {
+   "code": "BCEI",
+   "nom": "Flemme olympique",
+   "je": "Pourquoi le faire aujourd'hui quand on peut ne pas le faire ?"
+  },
+  "panier-perce": {
+   "code": "BCDI",
+   "nom": "Panier percé",
+   "je": "J'ai commandé un truc, mais je ne sais plus quoi."
+  },
+  "moteur-du-groupe": {
+   "code": "BPEA",
+   "nom": "Moteur du groupe",
+   "je": "J'ai déjà lancé l'idée, la cagnotte et la conversation à 14."
+  },
+  "tete-en-l-air": {
+   "code": "BPEI",
+   "nom": "Tête en l'air",
+   "je": "Je perds mes clés, mais je n'oublie pas les anniversaires. Enfin, presque."
+  },
+  "boute-en-train": {
+   "code": "BPDA",
+   "nom": "Boute-en-train",
+   "je": "La fête est prévue. Le ménage, moins."
+  }
+ },
+ "questions": [
+  "colis",
+  "ami",
+  "cles",
+  "demenage",
+  "vaisselle",
+  "courses",
+  "diner",
+  "cuisiner",
+  "salon",
+  "kit",
+  "samedi",
+  "deco",
+  "valise",
+  "promo",
+  "vendredi",
+  "habits",
+  "gel",
+  "bain",
+  "amis",
+  "papier",
+  "lit",
+  "tiroir",
+  "toit",
+  "appel",
+  "billet",
+  "telephone",
+  "vacances",
+  "reveil"
+ ]
+}

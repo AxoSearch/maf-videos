@@ -14,3 +14,10 @@ Codes courts (à placer dans un bloc « Code court ») :
 [maf_videos_nombre]               nombre de vidéos enregistrées
 
 Lecture : la miniature vient de YouTube ; le lecteur (youtube-nocookie.com) ne se charge qu'au clic, dans une fenêtre.
+
+Le test des 12 colocs (page /test-colocataire/, menu « Vidéos > Test des colocs » pour les chiffres) :
+[maf_test_carte]                  grande carte du test (home)
+[maf_test_carte style="ligne" de="videos"]   carte d'une ligne (page Vidéos : de="videos", page introuvable : de="introuvable")
+[maf_test question="vaisselle"]   une question du test dans un article : vaisselle, salon, samedi, demenage, amis, vendredi
+Bandeau, bloc de fin d'article et petite carte sont automatiques dès que l'option maf_t12_lancement contient une date.
+Textes : test-emplacements.php. Le contenu du dossier test/ est fabriqué par site/quel-habitant/construire-module.mjs, ne pas le modifier à la main.
