@@ -156,7 +156,7 @@ function mafv_t12_assets() {
 	);
 	$mesure   = "MAF12.suivi=function(k){try{if(k[0]==='debut'){var s=sessionStorage.getItem('maf12-de');k=k.concat('de:'+(s||'direct'));}"
 		. "window.dataLayer=window.dataLayer||[];if(k[0]==='debut'||k[0]==='fin'||k[0].indexOf('partage:')===0){dataLayer.push({event:'test_'+k[0].split(':')[0],test_nom:'12-colocs',test_detail:k[1]||k[0].split(':')[1]||''});}"
-		. "var b=JSON.stringify({k:k});if(!(navigator.sendBeacon&&navigator.sendBeacon(MAF12.compte,b))){fetch(MAF12.compte,{method:'POST',body:b,keepalive:true});}}catch(e){}};";
+		. "var b=JSON.stringify({k:k});if(!(navigator.sendBeacon&&navigator.sendBeacon(MAF12.compte,b))){fetch(MAF12.compte,{method:'POST',body:b,keepalive:true}).catch(function(){});}}catch(e){}};";
 	wp_add_inline_script( 'maf-test', 'window.MAF12=' . $reglages . ';' . $mesure, 'before' );
 	// Inutiles ici : formulaire de contact, réécriture de liens.
 	foreach ( array( 'contact-form-7', 'link-juice-optimizer', 'wpil-frontend-script' ) as $h ) {

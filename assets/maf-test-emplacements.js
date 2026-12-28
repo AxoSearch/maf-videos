@@ -9,6 +9,7 @@
 	document.addEventListener('click', function (e) {
 		var l = e.target.closest('[data-mt12]');
 		if (l) { seance('maf12-de', l.getAttribute('data-mt12')); }
+		else if (e.target.closest('.mt12-chip')) { seance('maf12-de', 'raccourci'); }
 
 		// bandeau fermé pour 30 jours
 		var x = e.target.closest('.mt12-band .mt12-x');
