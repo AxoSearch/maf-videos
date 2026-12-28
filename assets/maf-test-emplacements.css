@@ -31,8 +31,8 @@ a.mt12-band-l{display:flex;align-items:center;gap:16px;padding:7px 0;color:#1421
 .mt12-carte-i{align-self:stretch;background:#F6C757;min-height:380px;position:relative}
 .mt12-carte-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .mt12-home.mafx-s{padding:0 0 72px}
-.mt12-chip.wp-block-button .wp-block-button__link{background:#E1B333!important;color:#14213D!important;border-color:#E1B333;font-weight:700;padding-left:6px;gap:9px}
-.mt12-chip.wp-block-button .wp-block-button__link::before{content:"";width:30px;height:30px;border-radius:50%;background:url(../test/img/t-BPEI.webp) center/cover}
+.mafx-s .mafx-chip.mt12-chip .wp-block-button__link{background:#E1B333!important;color:#14213D!important;border-color:#E1B333;font-weight:700;padding-left:6px;gap:9px;display:inline-flex;align-items:center}
+.mafx-s .mafx-chip.mt12-chip .wp-block-button__link::before{content:"";width:30px;height:30px;border-radius:50%;background:url(../test/img/t-BPEI.webp) center/cover}
 
 /* 3. Une ligne : fin d'article, page Vidéos, recherche, page introuvable */
 .mt12-ligne{display:flex;align-items:center;gap:22px;background:#EAF0FF;color:#14213D;border-radius:22px;padding:22px 26px;margin:36px 0}
@@ -94,3 +94,4 @@ a.mt12-band-l{display:flex;align-items:center;gap:16px;padding:7px 0;color:#1421
 .mt12-nb{white-space:nowrap}
 @media(max-width:700px){.mt12-rep a.mt12-btn{padding:10px 16px;font-size:15px}.mt12-rep>div{min-width:0}}
 .mafx-s .mt12-ligne{margin-top:40px!important;margin-bottom:0!important}
+@media(max-width:700px){.mafx-chips .mt12-chip{order:-1}}
