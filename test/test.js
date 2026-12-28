@@ -206,7 +206,7 @@ const ICONES={
 // mesure anonyme (sur le site seulement) : des compteurs par jour, rien sur la personne
 const suivi=(...k)=>{try{window.MAF12&&MAF12.suivi&&MAF12.suivi(k)}catch{}};
 const PSLUG=c=>PROFILS[c].nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f«»']/g,m=>m==="'"?"-":"").replace(/œ/g,"oe").trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const LIEN=c=>TEST.lien+"/"+(c?PSLUG(c)+"/":"");
+const LIEN=(c,pari)=>TEST.lien+"/"+(c?(pari?"pari-":"")+PSLUG(c)+"/":"");
 const FONDS={RCEA:"#3f5cbd",RCEI:"#1b7a63",RCDI:"#b53f60",RPEA:"#8f5e00",RPEI:"#1a6999",RPDA:"#33459f",BCEA:"#87551a",BCEI:"#3f6c2b",BCDI:"#b04216",BPEA:"#157261",BPEI:"#8f5e00",BPDA:"#2b2f80"};
 const remplir=(m,c,lui)=>m.replace("{moi}",c?PROFILS[c].nom:"").replace("{je}",c?PROFILS[c].je:"").replace("{opp}",c?PROFILS[PROFILS[c].opp].nom:"").replace("{lui}",lui?PROFILS[lui].nom:"");
 // image 1080 x 1920 pour les stories, dessinée dans le navigateur
@@ -229,16 +229,16 @@ function enregistrer(i){const f=new File([i.blob],i.nom,{type:"image/jpeg"});
  if(DL){DL.then(d=>d&&d.save({filename:i.nom,data:i.blob})).catch(()=>{});return"telecharge"}
  const a=document.createElement("a");a.href=i.url;a.download=i.nom;a.style.display="none";document.body.append(a);a.click();setTimeout(()=>a.remove(),500);return"telecharge"}
 const copier=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
-/* panneau de partage. o : {c: mon profil, lui: profil deviné, mode: "resultat" | "invite" | "prono", image: () => l'image prête ou null}
+/* panneau de partage. o : {c: mon profil, lui: profil deviné, mode: "resultat" | "invite" | "prono"}
    Chaque bouton ouvre directement l'application, avec le message quand elle l'accepte :
-   WhatsApp, SMS, e-mail : message et lien. Snapchat, Facebook, Messenger : le lien (elles n'acceptent rien d'autre), le message est copié en plus.
-   Instagram : aucune adresse officielle pour préparer un message, on passe par la fenêtre du téléphone (image du résultat, ou message et lien). */
+   WhatsApp, SMS, e-mail : message et lien. Snapchat, Facebook, Messenger, Instagram : le lien seulement (elles n'acceptent rien d'autre). Le message est dans le titre et l'image de l'aperçu du lien, et copié en plus.
+   Instagram passe par la fenêtre du téléphone, toujours avec le lien. L'image, elle, s'enregistre avec son propre bouton. */
 let NP=0;
-function partage(el,o){const u=++NP,{c,lui,mode}=o,lien=LIEN(mode==="resultat"?c:""),M=mode==="resultat"?MESSAGES:{x:["",mode==="prono"?MSG_PRONO:MSG_INVITE]},cl=Object.keys(M),L=encodeURIComponent(lien);
+function partage(el,o){const u=++NP,{c,lui,mode}=o,lien=mode==="prono"?LIEN(lui,1):LIEN(mode==="resultat"?c:""),M=mode==="resultat"?MESSAGES:{x:["",mode==="prono"?MSG_PRONO:MSG_INVITE]},cl=Object.keys(M),L=encodeURIComponent(lien);
  const L7=[["whatsapp","WhatsApp"],MOBILE?["sms","SMS"]:["email","E-mail"],["messenger","Messenger"],["instagram","Instagram"],["snapchat","Snapchat"],["facebook","Facebook"],["copier","Copier"]];
  el.innerHTML=`${cl.length>1?`<fieldset class="aqui"><legend>Tu l'envoies à qui ?</legend>${cl.map((k,i)=>`<label><input type="radio" name="aqui${u}" value="${k}"${i?"":" checked"}>${M[k][0]}</label>`).join("")}</fieldset>`:""}
  <label class="msgl" for="msg${u}">Ton message est prêt. Change-le si tu veux :</label><textarea id="msg${u}" rows="3"></textarea>
- <p class="msgl appl">Choisis ton appli, elle s'ouvre toute seule :</p><div class="apps">${L7.map(([k,t])=>`<a data-r="${k}" role="button" tabindex="0"><i style="background:${ICONES[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[k][1]}"/></svg></i>${t}</a>`).join("")}</div><p class="etat" role="status"></p>`;
+ <p class="msgl appl">Choisis ton appli, elle s'ouvre toute seule :</p><div class="apps">${L7.map(([k,t])=>`<a data-r="${k}" role="button" tabindex="0"><i style="background:${ICONES[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[k][1]}"/></svg></i>${t}</a>`).join("")}</div><p class="etat" role="status"></p><p class="astuce">${MOBILE?"Messenger, Instagram, Snapchat et Facebook n'acceptent que le lien. Ton message est copié, il te reste à le coller.":"Messenger, Instagram et Facebook : ton message est copié, il te reste à le coller."}</p>`;
  const ta=el.querySelector("textarea"),et=el.querySelector(".etat"),B=k=>el.querySelector(`[data-r="${k}"]`);
  // de vrais liens, mis à jour à chaque frappe : le téléphone reconnaît l'application et l'ouvre
  const liens=()=>{const t=encodeURIComponent(ta.value),H={whatsapp:"https://wa.me/?text="+t,sms:"sms:?&body="+t,email:"mailto:?subject="+encodeURIComponent("Le test des 12 colocs")+"&body="+t.replace(/%0A/g,"%0D%0A"),messenger:MOBILE?"fb-messenger://share/?link="+L:"https://www.facebook.com/messages/",snapchat:"https://snapchat.com/scan?attachmentUrl="+L,facebook:"https://www.facebook.com/sharer/sharer.php?u="+L,instagram:"https://www.instagram.com/direct/inbox/"};
@@ -256,8 +256,7 @@ function partage(el,o){const u=++NP,{c,lui,mode}=o,lien=LIEN(mode==="resultat"?c
   if(k==="snapchat")return dire(MOBILE?"Snapchat s'ouvre avec le lien. Ton message est copié, si tu veux l'ajouter.":"Scanne le code affiché avec Snapchat, ton lien est déjà dedans.");
   if(k==="messenger"){dire(MOBILE?"Messenger s'ouvre avec le lien. Ton message est copié, colle-le avant d'envoyer.":"Messenger s'ouvre. Ton message est copié, colle-le dans la conversation.");return}
   // Instagram
-  const i=o.image&&o.image(),f=i&&new File([i.blob],i.nom,{type:"image/jpeg"});
-  if(MOBILE&&navigator.share&&!DANSAPPLI){e.preventDefault();const d=f&&partageable(f)?{files:[f]}:{text:ta.value.replace("\n"+lien,""),url:lien};navigator.share(d).catch(()=>{});return dire(d.files?"Choisis Instagram : ton image est prête pour ta story ou un message. Ton texte et ton lien sont copiés.":"Choisis Instagram, puis la personne. Ton message part avec le lien.")}
+  if(MOBILE&&navigator.share&&!DANSAPPLI){e.preventDefault();navigator.share({text:ta.value.replace("\n"+lien,""),url:lien}).catch(()=>{});return dire("Choisis Instagram, puis la personne. Le lien part tout seul, ton message est copié si tu veux le coller.")}
   dire("Instagram s'ouvre. Ton message est copié, colle-le dans la conversation.")}}
 
 {const $=i=>document.getElementById(i),K=Object.keys(PROFILS),X=["R","C","E","A"],calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -317,7 +316,7 @@ duel($("duelacc"),"RCEA","BCEI");$("prono").onclick=()=>pronostic($("duelacc").d
 document.querySelectorAll("[data-inviter]").forEach(b=>b.onclick=inviter);
 
 /* ---------- le test ---------- */
-let rep=[],file=[],n=0,bloc=false,ami=null;
+let rep=[],file=[],n=0,bloc=false,ami=null,pari=null;
 /* Une seule règle pour tout : l'affinité entre les réponses et chaque profil. Le résultat est le profil le plus proche, la nuance est le deuxième, et les visages se grisent en partant du plus éloigné. */
 const VECT={};K.forEach(c=>{const a=PROFILS[c].angle*Math.PI/180;VECT[c]=[c[0]==="R"?1:-1,c[1]==="C"?1:-1,Math.sin(a),Math.cos(a)]});
 const MARGE=.16,MAXB=4,classer=v=>K.map(c=>[VECT[c].reduce((t,w,i)=>t+w*v[i],PROFILS[c].regle),c]).sort((a,b)=>b[0]-a[0]||ORDRE.indexOf(a[1])-ORDRE.indexOf(b[1]));
@@ -409,6 +408,7 @@ function resultat(){const v=notes(rep.length),cl=classer(v),c=cl[0][1],p=PROFILS
  const T=Object.values(montrees).map(k=>STATS[k].n+STATS[k].x),fort=[...X].sort((a,b)=>Math.abs(v[X.indexOf(b)])-Math.abs(v[X.indexOf(a)])),st=[];for(const x of fort){const k=neuves(Object.keys(STATS).filter(k=>STATS[k].x===x&&!T.includes(STATS[k].n+x)&&(!STATS[k].si||v[X.indexOf(x)]<0)))[0];if(k&&st.length<2){st.push(k);noter(k)}}
  vue("res");$("res").innerHTML=`<section class="res" style="background:${FONDS[c]}">${barre}<div class="l"><div class="tx"><p>Au quotidien, ton profil est</p><h1>${p.nom}</h1><p class="nu">avec un côté ${PROFILS[vo].nom}</p><p class="ph">${p.l}</p><p>${p.d}</p><p class="tr">${p.tr.map(z=>`<span>${z}</span>`).join("")}</p><p class="btns" style="margin-top:26px"><button class="cta" id="vp">Envoyer mon résultat</button><button class="lien" data-re>Refaire le test</button></p></div><img src="/wp-content/plugins/maf-videos/test/img/${c}.webp" alt="Personnage du profil ${p.nom}"></div></section>
  ${ami?`<section class="b rose"><div class="l deuxcol"><div><h2>Vous deux, au quotidien</h2><p class="int">La personne qui t'a envoyé le test est «\u00a0${PROFILS[ami].nom}\u00a0». Voilà ce que ça donne, tous les deux.</p><button class="cta" data-vp>Lui envoyer mon résultat</button></div><div id="duelami"></div></div></section>`:""}
+ ${pari?`<section class="b rose"><div class="l pari"><img src="/wp-content/plugins/maf-videos/test/img/t-${pari}.webp" alt="" width="200" height="200"><div><h2>${pari===c?"Pari gagné !":"Pari perdu !"}</h2><p class="int">${pari===c?`La personne qui t'a envoyé le test avait parié sur «\u00a0${PROFILS[pari].nom}\u00a0». Elle te connaît vraiment bien.`:`La personne qui t'a envoyé le test avait parié sur «\u00a0${PROFILS[pari].nom}\u00a0». Tu es «\u00a0${p.nom}\u00a0». Il est temps de lui annoncer.`}</p><button class="cta" data-vp>Lui envoyer mon résultat</button></div></div></section>`:""}
  ${video(c)?`<section class="b nuit"><div class="l deuxcol vd"><div><h2>«\u00a0${p.nom}\u00a0» en vidéo</h2><p class="int">Une minute avec ton profil. Tu vas reconnaître quelqu'un.</p><div class="btns">${abonner("cta")}<a class="lien" target="_blank" rel="noopener" href="${SITE}videos/">Toutes nos vidéos</a></div></div>${cadreVideo(video(c),p.nom)}</div></section>`:""}
  <section class="b"><div class="l deuxcol haut"><div><h2 style="margin-bottom:26px">Ton dosage exact</h2>${barres(v)}<p>${net?`Ton profil est net. Tu as juste un petit côté «\u00a0${PROFILS[vo].nom}\u00a0».`:`C'est serré avec «\u00a0${PROFILS[vo].nom}\u00a0». À une ou deux réponses près, tu changeais de profil. Ce qui vous sépare, c'est ${ecart(vo)}.`}</p></div><div><h2 style="margin-bottom:26px">Ce qui t'a trahi</h2><ul class="trahi">${pr.map(o=>`<li>${o.q.q}<b>${lab(o)}</b></li>`).join("")}</ul></div></div></section>
  <section class="b creme2"><div class="l avis"><img id="mimg" src="/wp-content/plugins/maf-videos/test/img/t-${c}.webp" alt="" width="200" height="200"><div><h2>Ce profil te ressemble ?</h2><div class="no" id="no">${REP.map((z,i)=>`<button data-i="${i}">${z}</button>`).join("")}</div><div id="suite" role="status"></div></div></div></section>
@@ -421,7 +421,7 @@ function resultat(){const v=notes(rep.length),cl=classer(v),c=cl[0][1],p=PROFILS
  <section class="b nuit">${chaine(CHAINE.court[video(c)?be:c],c[2]==="D"?["convertibles","magasins"]:["matelas","magasins"],"Et si on continuait en vidéo ?","La chaîne YouTube de Mon Appart Facile parle de la même chose que ce test : la vraie vie, chez soi.")}</section>
  <section class="b"><div class="l"><div class="btns"><button class="cta" data-home>Retour à l'accueil du test</button><button class="cta2" data-re>Refaire le test</button></div></div></section>`;
  if(ami)duel($("duelami"),c,ami,true,true);duel($("duelres"),c,op,true);
- let image=null;partage($("panneau"),{mode:"resultat",c,image:()=>image});const ici=$("part"),faire=()=>carte(c).then(i=>{if($("part")!==ici)return;image={...i,nom:`test-12-colocs-${PSLUG(c)}.jpg`};$("carte").src=i.url;$("carte").hidden=false;$("att").remove();$("enr").disabled=false});
+ let image=null;partage($("panneau"),{mode:"resultat",c});const ici=$("part"),faire=()=>carte(c).then(i=>{if($("part")!==ici)return;image={...i,nom:`test-12-colocs-${PSLUG(c)}.jpg`};$("carte").src=i.url;$("carte").hidden=false;$("att").remove();$("enr").disabled=false});
  // l'image de story se dessine seulement quand on approche du bloc de partage
  const oeil=new IntersectionObserver(e=>{if(e.some(z=>z.isIntersecting)){oeil.disconnect();faire()}},{rootMargin:"1600px"});oeil.observe(ici);
  const versPart=()=>$("part").scrollIntoView({behavior:calme?"auto":"smooth"});$("vp").onclick=versPart;$("res").querySelectorAll("[data-vp]").forEach(b=>b.onclick=versPart);
@@ -437,9 +437,11 @@ function resultat(){const v=notes(rep.length),cl=classer(v),c=cl[0][1],p=PROFILS
   $("suite").className="";$("suite").offsetWidth;$("suite").className="et";if(i>1)fete($("no"));$("suite").querySelectorAll("[data-pf]").forEach(z=>z.onclick=()=>fichePro(z.dataset.pf,c));$("suite").querySelector("[data-vp2]").onclick=versPart};enHaut()}
 
 /* ---------- la page que reçoit un ami (adresse du profil, non indexée) ---------- */
+/* pronostic reçu : adresse « pari-{profil} » */
+function pariRecu(c){const p=PROFILS[c];vue("inv");$("inv").innerHTML=`<section class="res inv" style="background:${FONDS[c]}">${barre}<div class="l"><div class="tx"><p>Une personne que tu connais parie qu'au quotidien, tu es</p><h1>${p.nom}</h1><p class="ph">${p.l}</p><h2>Prouve-lui le contraire</h2><p>Réponds à 20 questions sur ton quotidien. À la fin, tu sauras si le pari est gagné ou perdu.</p><p class="btns" style="margin-top:22px"><button class="cta" id="invgo">Faire le test</button></p><ul class="faits"><li>4 minutes</li><li>Gratuit</li><li>Sans inscription</li></ul></div><img src="/wp-content/plugins/maf-videos/test/img/${c}.webp" alt="Personnage du profil ${p.nom}"></div></section>`;$("invgo").onclick=()=>{ami=null;pari=c;go()};enHaut()}
 function invitation(c,retour){const p=PROFILS[c];vue("inv");$("inv").innerHTML=`<section class="res inv" style="background:${FONDS[c]}">${retour?`<p class="note2">Voici la page que la personne ouvre avec ton lien. <button id="retres">Revenir à mon résultat</button></p>`:barre}<div class="l"><div class="tx"><p>Une personne que tu connais a fait le test des 12 colocs. Au quotidien, son profil est</p><h1>${p.nom}</h1><p class="ph">«\u00a0${p.je}\u00a0»</p><h2>Et toi, quelle est ta personnalité du <span class="nb">quotidien ?</span></h2><p>Réponds à 20 questions sur ton quotidien. À la fin, on compare vos deux profils.</p><p class="btns" style="margin-top:22px"><button class="cta" id="invgo">Faire le test à mon tour</button>${boutonVideo(c,"lien vlien")}</p><ul class="faits"><li>4 minutes</li><li>Gratuit</li><li>Sans inscription</li></ul></div><img src="/wp-content/plugins/maf-videos/test/img/${c}.webp" alt="Personnage du profil ${p.nom}"></div></section>
  <section class="b"><div class="l"><h2>Ce que le test lui a répondu</h2><div class="quatre deux2">${[["coeur","Ce qu'on adore chez toi",p.plus],["eponge","Ce qui agace un peu",p.moins]].map(([i,a,b])=>`<div><img src="/wp-content/plugins/maf-videos/test/img/p-${i}.webp" alt="" width="200" height="200"><div><h3>${a}</h3><p>${b}</p></div></div>`).join("")}</div></div></section>`;
- $("invgo").onclick=()=>{ami=c;go()};if(retour)$("retres").onclick=()=>{vue("res");requestAnimationFrame(()=>requestAnimationFrame(()=>$("part").scrollIntoView({behavior:"instant"})))};enHaut()}
-const selonAdresse=()=>{const h=(location.pathname.match(/\/test-colocataire\/([a-z0-9-]+)/)||[])[1]||location.hash.slice(1),c=K.find(k=>PSLUG(k)===h);if(c)invitation(c)};addEventListener("load",selonAdresse);addEventListener("hashchange",selonAdresse);
+ $("invgo").onclick=()=>{ami=c;pari=null;go()};if(retour)$("retres").onclick=()=>{vue("res");requestAnimationFrame(()=>requestAnimationFrame(()=>$("part").scrollIntoView({behavior:"instant"})))};enHaut()}
+const selonAdresse=()=>{const h=(location.pathname.match(/\/test-colocataire\/([a-z0-9-]+)/)||[])[1]||location.hash.slice(1),g=h.replace(/^pari-/,""),c=K.find(k=>PSLUG(k)===g);if(c)(g===h?invitation:pariRecu)(c)};addEventListener("load",selonAdresse);addEventListener("hashchange",selonAdresse);
 reprise();
 }

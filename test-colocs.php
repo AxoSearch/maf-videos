@@ -4,6 +4,7 @@
  *
  * - /test-colocataire/ : une page WordPress (seule page indexée). Son contenu vient de test/accueil.html.
  * - /test-colocataire/{profil}/ : la page que reçoit un ami. Générée ici, jamais indexée, absente du plan du site.
+ * - /test-colocataire/pari-{profil}/ : la page qui porte un pronostic (même traitement). Le message est dans l'aperçu du lien.
  * - Le dossier test/ est fabriqué par site/quel-habitant/construire-module.mjs (textes : maquette/contenu.js).
  * - Vidéos : champ « Test des 12 colocs » de chaque fiche vidéo (présentation ou profil). Rien ne s'affiche sans vidéo.
  * - Mesure : des compteurs par jour, sans nom, adresse IP, cookie ni identifiant (Vidéos > Test des colocs).
@@ -40,7 +41,12 @@ function mafv_t12_url( $profil = '' ) {
 
 /** Le profil demandé dans l'adresse (« flemme-olympique »), ou une chaîne vide. */
 function mafv_t12_profil() {
-	return (string) get_query_var( 'maf_profil' );
+	return preg_replace( '/^pari-/', '', (string) get_query_var( 'maf_profil' ) );
+}
+
+/** « pari-flemme-olympique » : le pronostic envoyé à quelqu'un. */
+function mafv_t12_est_pari() {
+	return 0 === strpos( (string) get_query_var( 'maf_profil' ), 'pari-' );
 }
 
 function mafv_t12_est_page() {
@@ -194,7 +200,11 @@ add_filter( 'wpseo_opengraph_title', 'mafv_t12_titre', 20 );
 add_filter( 'wpseo_twitter_title', 'mafv_t12_titre', 20 );
 function mafv_t12_titre( $t ) {
 	$i = mafv_t12_est_page() ? mafv_t12_infos() : null;
-	return $i ? 'Au quotidien, je suis « ' . $i['nom'] . ' ». Et toi ?' : $t;
+	if ( $i ) {
+		return mafv_t12_est_pari() ? 'Je parie que tu es « ' . $i['nom'] . ' ». Prouve-moi le contraire' : 'Au quotidien, je suis « ' . $i['nom'] . ' ». Et toi ?';
+	}
+	// Aperçu d'un lien envoyé à un ami : une question directe. Le titre pour Google reste celui de Yoast.
+	return mafv_t12_est_page() && 'wpseo_title' !== current_filter() ? 'Quelle est ta personnalité du quotidien ? Fais le test des 12 colocs' : $t;
 }
 
 add_filter( 'wpseo_metadesc', 'mafv_t12_desc', 20 );
@@ -202,6 +212,9 @@ add_filter( 'wpseo_opengraph_desc', 'mafv_t12_desc', 20 );
 add_filter( 'wpseo_twitter_description', 'mafv_t12_desc', 20 );
 function mafv_t12_desc( $d ) {
 	$i = mafv_t12_est_page() ? mafv_t12_infos() : null;
+	if ( $i && mafv_t12_est_pari() ) {
+		return 'Fais le test des 12 colocs et dis-moi si j\'ai gagné mon pari : 20 questions, 4 minutes, gratuit.';
+	}
 	return $i ? $i['je'] . ' Fais le test des 12 colocs et compare nos deux profils : 20 questions, 4 minutes, gratuit.' : $d;
 }
 
@@ -217,11 +230,11 @@ function mafv_t12_canonique( $u ) {
 
 add_filter( 'wpseo_opengraph_url', 'mafv_t12_og_url', 20 );
 function mafv_t12_og_url( $u ) {
-	return ( mafv_t12_est_page() && mafv_t12_profil() ) ? mafv_t12_url( mafv_t12_profil() ) : $u;
+	return ( mafv_t12_est_page() && mafv_t12_profil() ) ? mafv_t12_url( (string) get_query_var( 'maf_profil' ) ) : $u;
 }
 
 function mafv_t12_image() {
-	return MAFV_URL . 'test/partage/' . ( mafv_t12_profil() ? mafv_t12_profil() : 'accueil' ) . '.jpg';
+	return MAFV_URL . 'test/partage/' . ( mafv_t12_profil() ? sanitize_file_name( (string) get_query_var( 'maf_profil' ) ) : 'accueil' ) . '.jpg';
 }
 
 add_action( 'wpseo_add_opengraph_images', 'mafv_t12_og_image' );
