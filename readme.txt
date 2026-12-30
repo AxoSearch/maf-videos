@@ -21,3 +21,7 @@ Le test des 12 colocs (page /test-colocataire/, menu « Vidéos > Test des coloc
 [maf_test question="vaisselle"]   une question du test dans un article : vaisselle, salon, samedi, demenage, amis, vendredi
 Bandeau, bloc de fin d'article et petite carte sont automatiques dès que l'option maf_t12_lancement contient une date.
 Textes : test-emplacements.php. Le contenu du dossier test/ est fabriqué par site/quel-habitant/construire-module.mjs, ne pas le modifier à la main.
+
+Origine des clics (Pretty Links 3.x, écran « Clicks ») : pays ou région, pastille réel / douteux / robot et filtres.
+Règles dans clics-origine.php (augmenter MAFV_IP_REGLES après un changement pour tout réanalyser). Base DB-IP Lite dans uploads/maf-ip, renouvelée chaque mois.
+Pretty Links 4 a une interface refaite : le module reste muet tant qu'il n'est pas adapté.

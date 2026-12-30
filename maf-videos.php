@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vidéos MAF
  * Description: Gère toutes les vidéos Mon Appart Facile (formats courts et vidéos détaillées) à un seul endroit, et les affiche sur la home et la page Vidéos.
- * Version: 1.6.8
+ * Version: 1.7.0
  * Author: Mon Appart Facile
  * Text Domain: maf-videos
  * Requires at least: 6.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAFV_VERSION', '1.6.8' );
+define( 'MAFV_VERSION', '1.7.0' );
 define( 'MAFV_URL', plugin_dir_url( __FILE__ ) );
 define( 'MAFV_FILE', __FILE__ );
 require_once __DIR__ . '/maj-github.php';
@@ -23,6 +23,10 @@ require_once __DIR__ . '/page-404.php';
 require_once __DIR__ . '/articles-similaires.php';
 require_once __DIR__ . '/test-colocs.php';
 require_once __DIR__ . '/test-emplacements.php';
+if ( is_admin() || wp_doing_cron() || ( isset( $_GET['action'] ) && 'prli_download_csv_hit_report' === $_GET['action'] ) ) {
+	require_once __DIR__ . '/mmdb.php';
+	require_once __DIR__ . '/clics-origine.php';
+}
 
 /* -------------------------------------------------------------------------
  * 1. Réglages simples (thèmes et emplacements)
