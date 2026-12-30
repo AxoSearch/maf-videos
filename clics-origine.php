@@ -346,6 +346,12 @@ function mafv_ip_filtre_actif() {
 	return isset( mafv_ip_filtres()[ $f ] ) ? $f : '';
 }
 
+/** Nombre de lignes choisi (50 ou 100), 0 pour les 10 lignes habituelles de Pretty Links. */
+function mafv_ip_lignes() {
+	$n = isset( $_REQUEST['size'] ) ? (int) $_REQUEST['size'] : 0;
+	return in_array( $n, array( 50, 100 ), true ) ? $n : 0;
+}
+
 /** Remplace l'objet « clics » de Pretty Links par une version qui connaît l'origine des adresses. */
 function mafv_ip_brancher() {
 	global $prli_click;
@@ -381,13 +387,13 @@ add_action(
 				mafv_ip_afficher( $reste );
 			}
 		);
-		// Le filtre choisi suit la pagination, le tri, l'export et les liens de la page.
-		$filtre = mafv_ip_filtre_actif();
-		if ( $filtre ) {
+		// Le filtre et le nombre de lignes choisis suivent la pagination, le tri et les liens de la page.
+		$suivre = array_filter( array( 'maf_ip' => mafv_ip_filtre_actif(), 'size' => mafv_ip_lignes() ) );
+		if ( $suivre ) {
 			add_filter(
 				'admin_url',
-				function ( $url ) use ( $filtre ) {
-					return false !== strpos( $url, 'page=' . MAFV_IP_PAGE ) && false === strpos( $url, 'maf_ip=' ) ? $url . '&maf_ip=' . $filtre : $url;
+				function ( $url ) use ( $suivre ) {
+					return false !== strpos( $url, 'page=' . MAFV_IP_PAGE ) ? $url . '&' . http_build_query( $suivre ) : $url;
 				}
 			);
 		}
@@ -413,6 +419,7 @@ function mafv_ip_afficher( $reste ) {
 		'filtre'  => mafv_ip_filtre_actif(),
 		'clics'   => new stdClass(),
 		'filtres' => array(),
+		'lignes'  => array(),
 		'drapeau' => 'https://s.w.org/images/core/emoji/15.0.3/svg/',
 	);
 	if ( $prli_click instanceof MAFV_Prli_Click ) {
@@ -422,8 +429,17 @@ function mafv_ip_afficher( $reste ) {
 		} );
 		unset( $params['paged'], $params['group'] );
 		$params['page'] = MAFV_IP_PAGE;
-		if ( isset( $_REQUEST['size'] ) ) {
-			$params['size'] = (int) $_REQUEST['size'];
+		$filtre  = mafv_ip_filtre_actif();
+		$base    = admin_url( 'admin.php' ) . '?';
+		foreach ( array( 10, 50, 100 ) as $n ) {
+			$donnees['lignes'][] = array(
+				'n'   => $n,
+				'on'  => $n === ( mafv_ip_lignes() ?: 10 ),
+				'url' => $base . http_build_query( $params + array_filter( array( 'maf_ip' => $filtre, 'size' => 10 === $n ? 0 : $n ) ) ),
+			);
+		}
+		if ( mafv_ip_lignes() ) {
+			$params['size'] = mafv_ip_lignes();
 		}
 		foreach ( $prli_click->maf_totaux() as $cle => $nb ) {
 			$donnees['filtres'][] = array(

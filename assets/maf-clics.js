@@ -38,6 +38,13 @@
 		s.appendChild(l); barre.appendChild(s);
 	}
 
+	/* Nombre de lignes par page. */
+	if (D.lignes.length) {
+		var b = el('span', 'maf-n', 'Lignes : ');
+		D.lignes.forEach(function (x) { var a = el('a', x.on ? 'on' : '', String(x.n)); a.href = x.url; b.appendChild(a); });
+		barre.appendChild(b);
+	}
+
 	/* L'export reprend le filtre affiché. */
 	if (D.filtre) {
 		document.querySelectorAll('a[href*="prli_download_csv_hit_report"]').forEach(function (a) { a.href += '&maf_ip=' + D.filtre; });
