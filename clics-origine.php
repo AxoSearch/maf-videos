@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** À augmenter quand les règles changent : toutes les adresses sont alors réanalysées. */
-define( 'MAFV_IP_REGLES', 1 );
+define( 'MAFV_IP_REGLES', 2 );
 define( 'MAFV_IP_PAGE', 'pretty-link-clicks' );
 
 /* -------------------------------------------------------------------------
@@ -38,14 +38,14 @@ function mafv_ip_reseau( $asn, $org ) {
 	if ( in_array( $asn, array( 13335, 36183, 20940, 54113 ), true ) ) {
 		return 'relais';
 	}
-	if ( in_array( $asn, array( 9009, 212238, 60068, 62240, 136787, 147049, 39351 ), true ) ) {
+	if ( in_array( $asn, array( 9009, 212238, 60068, 62240, 136787, 147049, 39351, 62371, 209103 ), true ) ) {
 		return 'vpn';
 	}
 	$hebergeurs = array( 16276, 12876, 24940, 213230, 16509, 14618, 8075, 8068, 396982, 15169, 14061, 63949, 20473, 45102, 37963, 132203, 45090, 136907, 55990, 51167, 60781, 28753, 32934, 396986, 138699, 29169, 47583, 8560, 50474, 200019, 26496, 46606, 31898, 36351, 19551, 714 );
 	if ( in_array( $asn, $hebergeurs, true ) ) {
 		return 'hebergeur';
 	}
-	return preg_match( '/hosting|hosted|hostinger|data ?cent(er|re)|\bcloud|\bservers?\b|\bvps\b|\bcolo|dedicated|digitalocean|hetzner|amazon|contabo|leaseweb|tencent|alibaba|bytedance|censys|shodan/i', $org ) ? 'hebergeur' : '';
+	return preg_match( '/hosting|hosted|hostinger|data ?cent(er|re)|\bcloud|\bservers?\b|\bvps\b|\bcolo|dedicated|digitalocean|hetzner|amazon|contabo|leaseweb|tencent|alibaba|bytedance|byteplus|censys|shodan|google|facebook|semrush|hostroyale|webglobe|code200|web2objects/i', $org ) ? 'hebergeur' : '';
 }
 
 /**
